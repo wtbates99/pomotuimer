@@ -1,66 +1,54 @@
 # Pomotuimer
 
-A focused, full-screen Pomodoro timer for the terminal.
+**A dependency-free, full-screen Pomodoro timer for the terminal.**
 
-Pomotuimer keeps the workflow simple: pick a work duration, choose how many work
-sessions to run, and let the terminal become the timer. It has a large
-high-contrast display, progress bar, session markers, keyboard controls, and
-native completion alerts.
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Dependencies](https://img.shields.io/badge/runtime%20dependencies-zero-4d8a5e)](pomotuimer.py)
+[![License](https://img.shields.io/badge/license-MIT-c9a84c)](LICENSE)
 
-No packages, no services, no setup. Just Python and a terminal.
+![Pomotuimer setup screen with configurable work, break, and cycle values](main_screen.png)
 
-## Screenshots
-
-Setup screen:
-
-![Pomotuimer setup screen](main_screen.png)
-
-Running timer:
-
-![Pomotuimer running timer screen](running_screen.png)
+Pomotuimer turns the current terminal into a large, high-contrast focus timer.
+Choose the work duration and cycle count, press Enter, and control the session
+without reaching for a browser or creating an account.
 
 ## Features
 
-- Full-screen terminal interface
-- Large readable countdown
-- Minimal black-and-gold terminal styling
-- Distinct calmer break screen
-- Built-in setup screen for work, short break, long break, and cycle counts
-- Pause, resume, skip, and quit controls
-- Desktop notification plus audible alert when a session ends
-- macOS, Linux, and Windows alert support where system tools are available
-- Plain mode for background runs
-- Dependency-free Python script
+- Full-screen terminal interface with a large countdown and progress bar.
+- Configurable work, short-break, long-break, and cycle durations.
+- Pause, resume, skip, and quit controls.
+- Distinct work and break screens.
+- Native completion notifications and sound where the operating system supports them.
+- Plain mode for tmux, detached sessions, and background jobs.
+- No Python packages, services, accounts, or network calls.
 
-## Usage
+![Pomotuimer active work session with countdown and progress markers](running_screen.png)
 
-```sh
+## Run
+
+```bash
+git clone https://github.com/wtbates99/pomotuimer.git
+cd pomotuimer
 ./pomotuimer.py
 ```
 
-Pomotuimer opens with a setup screen where you can adjust the work duration,
-short break, long break, number of work sessions, long-break cadence, and alerts.
+Python 3.10 or newer and an interactive terminal are required.
 
-By default it starts with four 25-minute work sessions, 5-minute short breaks,
-and a 15-minute long break every fourth work session. The work timer stays the
-same for each work session.
+Useful examples:
 
-```sh
+```bash
 ./pomotuimer.py --cycles 6
-```
-
-Useful options:
-
-```sh
 ./pomotuimer.py --work 50 --break 10 --cycles 2
 ./pomotuimer.py --work 0.1 --break 0.1 --cycles 1 --label "Writing"
 ./pomotuimer.py --plain --work 25 --cycles 4
 ./pomotuimer.py --no-alert
 ```
 
+Run `./pomotuimer.py --help` for every option.
+
 ## Controls
 
-Setup controls:
+Setup:
 
 ```text
 Up / Down     select a setting
@@ -70,7 +58,7 @@ Enter         start
 Q / Esc       quit
 ```
 
-Timer controls:
+Timer:
 
 ```text
 Space / P  pause or resume
@@ -78,38 +66,34 @@ S          skip the current session
 Q / Esc    quit
 ```
 
-Run `./pomotuimer.py --help` for all options.
-
 ## Alerts
 
-When a session finishes, Pomotuimer rings the terminal bell and tries to show a
-native notification with sound:
+Pomotuimer rings the terminal bell and attempts a native notification:
 
-- macOS: `osascript` notification and `afplay` system sound
-- Linux: `notify-send` notification and `canberra-gtk-play`, `paplay`, or `aplay`
-  sound when available
-- Windows: system notification sound through `winsound`
+- macOS: `osascript` and an available system sound.
+- Linux: `notify-send` plus `canberra-gtk-play`, `paplay`, or `aplay` when available.
+- Windows: the standard notification sound through `winsound`.
 
-Use `--no-alert` for silent runs.
-
-Skipping a session also sends a short alert unless alerts are disabled.
+Use `--no-alert` when notifications are not wanted. Alert support depends on
+the host terminal and operating-system utilities.
 
 ## tmux and background jobs
 
-Pomotuimer works normally inside an attached tmux pane. If you detach tmux, the
-timer keeps running and notifications still fire when supported by your system.
+The timer continues inside a detached tmux session. For a noninteractive
+background job, use plain mode:
 
-For true background jobs, use plain mode:
-
-```sh
+```bash
 ./pomotuimer.py --plain --work 25 --cycles 4 &
 ```
 
-## Requirements
+## Validation
 
-- Python 3.10+
-- An interactive terminal
+```bash
+python -m py_compile pomotuimer.py
+./pomotuimer.py --help
+./pomotuimer.py --plain --work 0.01 --break 0.01 --cycles 1 --no-alert
+```
 
 ## License
 
-MIT
+[MIT](LICENSE) © 2026 William Bates.
